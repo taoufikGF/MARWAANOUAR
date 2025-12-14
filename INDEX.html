@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Anouar & Marwa ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 360px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+  0% {transform: scale(0.5); opacity: 0;}
+  100% {transform: scale(1); opacity: 1;}
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.names {
+  font-size: 18px;
+  color: #ff4d6d;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  position: relative;
+  height: 140px;
+}
+
+.yes {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: #4CAF50;
+  color: white;
+}
+
+.no {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: #f44336;
+  color: white;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.counter {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <div class="title">واش كاتبغيني؟ ❤️</div>
+  <div class="names">Anouar ❤️ Marwa</div>
+
+  <div class="buttons">
+    <button class="yes" onclick="clickYes()">نعم</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">لا</button>
+  </div>
+
+  <div class="counter" id="counter">ضغطت على لا: 0 مرة</div>
+  <div class="message" id="msg"></div>
+</div>
+
+<!-- الأصوات -->
+<audio id="laugh" src="https://www.soundjay.com/human/sounds/laugh-1.mp3"></audio>
+<audio id="heart" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+
+<script>
+let noCount = 0;
+
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  const box = document.querySelector(".buttons");
+
+  const maxX = box.clientWidth - btn.clientWidth;
+  const maxY = box.clientHeight - btn.clientHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+  btn.style.right = "auto";
+
+  noCount++;
+  document.getElementById("counter").innerText =
+    "ضغطت على لا: " + noCount + " مرة";
+
+  document.getElementById("laugh").play();
+}
+
+function clickYes() {
+  const msg = document.getElementById("msg");
+
+  if (noCount === 0) {
+    msg.innerHTML = "حتى أنا ❤️😍";
+  } else {
+    msg.innerHTML = "كدّاب 😒 بركتي على لا كتر من مرة!";
+  }
+
+  document.getElementById("heart").play();
+}
+</script>
+
+</body>
+</html>
